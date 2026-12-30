@@ -1,0 +1,22 @@
+{
+  "name": "instagram-dm-bot",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "wrangler d1 migrations apply DB --local && wrangler dev --test-scheduled",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "test": "node --test test/bot.test.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "hono": "^5.0.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

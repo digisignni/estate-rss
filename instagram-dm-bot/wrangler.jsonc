@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "instagram-dm-bot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // Runs every minute: sends queued DMs, checks for comments the webhook missed, renews the token.
+  "triggers": { "crons": ["* * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "instagram-dm-bot",
+      // Replace with the id printed by: npx wrangler d1 create instagram-dm-bot
+      "database_id": "PASTE-YOUR-DATABASE-ID-HERE"
+    }
+  ],
+  "vars": {
+    "GRAPH_VERSION": "v27.0",
+    // Only needed if your token can see more than one Instagram account: your username, without the @.
+    "IG_USERNAME": ""
+  }
+  // Secrets, set with `npx wrangler secret put NAME`: ADMIN_PASSWORD, VERIFY_TOKEN, APP_SECRET, IG_TOKEN
+}
